@@ -7,6 +7,7 @@ import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.content.Media;
 import org.springframework.core.io.UrlResource;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 import org.springframework.util.MimeTypeUtils;
 import org.telegram.telegrambots.bots.TelegramLongPollingBot;
@@ -26,6 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Component
+@ConditionalOnProperty(name = "telegram.enabled", havingValue = "true")
 public class TelegramBot extends TelegramLongPollingBot {
 
     @Value("${telegram.token}")
@@ -87,7 +89,7 @@ public class TelegramBot extends TelegramLongPollingBot {
 
             UserMessage userMessage = userMessageBuilder.build();
             sendTypingQuestion(chatId);
-            String answer = ebankAIAgent.chat(new Prompt(userMessage));
+            String answer = ebankAIAgent.chat(new Prompt(userMessage), "telegram-" + chatId, java.util.Map.of());
             sendTextMessage(chatId, answer);
         } catch (Exception e) {
             throw new RuntimeException(e);

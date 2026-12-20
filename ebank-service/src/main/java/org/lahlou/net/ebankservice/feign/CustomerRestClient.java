@@ -15,7 +15,11 @@ public interface CustomerRestClient
 
     Customer getCustomerById(@PathVariable Long id);
 
-default Customer getDefaultCustomer(Exception e ,  Long id){
-    return  new Customer(id , "Not available" , "Not available");
-}
+    default Customer getDefaultCustomer(Long id, Exception e) {
+        Customer c = new Customer();
+        c.setId(id);
+        c.setName("Not available");
+        c.setEmail("Not available");
+        return c;
+    }
 }

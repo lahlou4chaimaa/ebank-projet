@@ -16,7 +16,7 @@ export class Accounts {
   private http = inject(HttpClient);
   public loadingService = inject(LoadingService);
   accounts$ : Observable<AccountListState>  = this.http.get<Account[]>
-  ("http://localhost:5555/EBANK-SERVICE/accounts")
+  ("http://localhost:9999/EBANK-SERVICE/accounts")
     .pipe(
       map(response => {
 

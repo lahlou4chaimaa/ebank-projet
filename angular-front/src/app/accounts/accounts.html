@@ -4,12 +4,17 @@
       <span class="visually-hidden">Loading...</span>
     </div>
   }
+
+
   @if (accounts$ | async; as state) {
     @if (state.status === RequestStatus.ERROR) {
       <div class="text-danger">
         {{ state.errorMessage }}
       </div>
-    } @else if (state.status === RequestStatus.SUCCESS) {
+    } @else if (state.status === RequestStatus.SUCCESS)
+
+
+    {
 
       <table class="table">
         <thead>

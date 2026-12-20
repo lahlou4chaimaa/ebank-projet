@@ -35,7 +35,7 @@ export class BotUi {
 
   askAgent(): void {
     const url =
-      'http://localhost:5555/EBANK-BOT/chat?query='
+      'http://localhost:8058/EBANK-BOT/chat?query='
       + encodeURIComponent(this.query);
 
     this.response$ = this.http.get(url, {
@@ -45,7 +45,7 @@ export class BotUi {
 
   askAgentStream(): void {
     const url =
-      'http://localhost:5555/EBANK-BOT/chatStream?query='
+      'http://localhost:8058/EBANK-BOT/chatStream?query='
       + encodeURIComponent(this.query);
 
     this.response$ = this.http.get(url, {
